@@ -10,7 +10,10 @@ const PUERTO = process.env.PORT ?? 4000
 app.listen(PUERTO, () => { console.log(`Servidor escuchando en puerto ${PUERTO}...`) })
 void connectDB()
 
-app.use(cors())
+app.use(cors({
+  origin: 'https://domindez.github.io',
+  credentials: true
+}))
 app.use(express.urlencoded({ extended: true }))
 app.use(express.json())
 
