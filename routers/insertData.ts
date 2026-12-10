@@ -9,7 +9,10 @@ dotenv.config()
 const routerInsertData = express.Router()
 
 routerInsertData.post('/', async (req, res) => {
-  const { fecha, litros, clave } = req.body
+  const { fecha, litros, clave: claveBody } = req.body
+  // La clave puede venir en la cabecera X-Pluvio-Clave (automatización)
+  // o en el cuerpo (formulario web, compatibilidad).
+  const clave = req.get('X-Pluvio-Clave') ?? claveBody
 
   // Verificar la clave
   if (clave !== process.env.CLAVE) {
